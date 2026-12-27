@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduGrades, bozzetto inserimento voti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;650&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --fondo:#f3f5f8; --piano:#ffffff; --piano2:#f8f9fb; --testo:#131a29; --tenue:#5d687c;
+  --riga:#e6e9ef; --passa:#eef1f6; --blu:#2145d8; --blu-tenue:#e6ebff; --su-blu:#fff;
+  --rosso:#c42b1c; --ambra:#95590a;
+}
+:root[data-tema=scuro]{
+  color-scheme:dark;
+  --fondo:#0e121b; --piano:#161b27; --piano2:#1a2030; --testo:#e9edf5; --tenue:#96a1b6;
+  --riga:#252d3d; --passa:#202839; --blu:#8ea4ff; --blu-tenue:#232e55; --su-blu:#0e121b;
+  --rosso:#ff8a7a; --ambra:#f0b35c;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.4 Geist,system-ui,sans-serif;background:var(--fondo);color:var(--testo);display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100dvh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+nav{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0}
+nav .logo{font:650 17px/1 "Bricolage Grotesque",sans-serif;color:var(--blu);margin-bottom:22px}
+nav button{width:64px;padding:9px 0 7px;border-radius:12px;color:var(--tenue);font-size:11.5px;display:grid;justify-items:center;gap:4px}
+nav button:hover{background:var(--passa);color:var(--testo)}
+nav button[aria-current]{background:var(--blu-tenue);color:var(--blu);font-weight:500}
+nav .fine{margin-top:auto}
+
+main{padding:28px 32px 40px 12px;min-width:0}
+header{display:flex;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;margin-bottom:22px}
+h1{font:650 34px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.marchio{display:none;font:650 17px/1 "Bricolage Grotesque",sans-serif;color:var(--blu);margin-bottom:16px}
+.classe{display:block;color:var(--tenue);margin-bottom:4px}
+.classe select{border:0;background:none;padding:2px 2px 2px 0;cursor:pointer}
+.classe option{background:var(--piano)}
+.filtri{display:flex;gap:4px;margin-left:auto}
+.filtri button{padding:9px 13px;border-radius:10px;color:var(--tenue);white-space:nowrap}
+.filtri button:hover{background:var(--passa)}
+.filtri button[aria-pressed=true]{background:var(--piano);color:var(--testo);font-weight:500;box-shadow:0 1px 2px #0b15301f}
+.filtri b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:4px}
+.primario{background:var(--blu);color:var(--su-blu);font-weight:500;padding:10px 17px;border-radius:10px;white-space:nowrap}
+.primario:hover{filter:brightness(1.1)}
+
+.foglio{background:var(--piano);border-radius:18px;overflow-x:auto;box-shadow:0 1px 2px #0b153012,0 10px 30px -18px #0b153040}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:400;text-align:center;vertical-align:bottom;color:var(--tenue);font-size:12.5px;padding:4px 8px 12px;white-space:nowrap}
+th strong{display:block;color:var(--testo);font-weight:500;font-size:14px}
+tr.gruppi th{padding:16px 8px 8px}
+tr.gruppi button{font-size:14px;font-weight:500;color:var(--testo);padding:5px 10px;border-radius:8px}
+tr.gruppi button:hover{background:var(--passa)}
+tr.gruppi button span{color:var(--tenue);display:inline-block;width:14px}
+.nome{position:sticky;left:0;z-index:1;background:var(--piano);text-align:left!important;padding:0 20px 0 24px;white-space:nowrap}
+td{border-top:1px solid var(--riga);height:54px;padding:0 6px;text-align:center}
+td.nome{font-weight:500}
+.bes{font-size:11px;font-weight:500;color:var(--tenue);margin-left:7px;letter-spacing:.03em}
+tbody tr:hover td{background:var(--piano2)}
+.q2{border-left:1px solid var(--riga)}
+.media{font-size:18px;font-weight:600;min-width:84px}
+.basso{color:var(--rosso)}
+
+.voto{width:66px;height:36px;text-align:center;border:1.5px solid transparent;border-radius:9px;background:none;font-size:16px}
+.voto::placeholder{color:var(--ambra);font-size:12px;opacity:1}
+.voto:hover{background:var(--passa)}
+.voto:focus{outline:0;border-color:var(--blu);background:var(--blu-tenue)}
+.voto.errore{border-color:var(--rosso);color:var(--rosso)}
+.schemi{display:block;margin:-3px auto 0;font-size:11px;line-height:1.3;color:var(--tenue);padding:0 5px 2px;border-radius:5px}
+.schemi:hover{background:var(--passa);color:var(--testo)}
+.schemi.no{color:var(--ambra);font-weight:500}
+
+.andamento{display:flex;align-items:center;gap:12px;padding:0 18px 0 12px;min-width:212px;text-align:left}
+.andamento svg{width:100px;height:36px;flex:none;overflow:visible}
+.segnale{font-size:13px;font-weight:500;line-height:1.25}
+.calo{color:var(--ambra)}
+#fumetto{position:fixed;pointer-events:none;background:var(--testo);color:var(--piano);padding:9px 13px;border-radius:10px;font-size:13px;display:grid;grid-template-columns:auto auto;gap:2px 14px;opacity:0;font-variant-numeric:tabular-nums;z-index:9}
+#fumetto b{text-align:right;font-weight:600}
+#avviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--testo);color:var(--piano);padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:9;max-width:90vw}
+#avviso.su{opacity:1}
+.vuoto{padding:44px 24px;color:var(--tenue)}
+
+dialog{margin:auto;border:0;border-radius:18px;padding:26px;width:min(400px,92vw);background:var(--piano);color:var(--testo)}
+dialog::backdrop{background:#0b153066}
+dialog h2{font:650 22px "Bricolage Grotesque",sans-serif;margin-bottom:16px}
+dialog label{display:block;font-size:13px;color:var(--tenue);margin-bottom:14px}
+dialog input,dialog select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--riga);border-radius:10px;background:var(--piano2);font-size:16px;color:var(--testo)}
+dialog .azioni{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+dialog .azioni button{padding:10px 16px;border-radius:10px}
+
+.prova{display:block;margin-bottom:12px}
+.prova select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--riga);background:var(--piano);font-size:16px;font-weight:500}
+.lista{background:var(--piano);border-radius:16px;list-style:none;padding:0 14px 0 18px}
+.lista li{display:flex;align-items:center;gap:12px;min-height:66px;border-top:1px solid var(--riga)}
+.lista li:first-child{border:0}
+.lista .chi{flex:1;font-weight:500;min-width:0}
+.lista .schemi{margin:0;font-size:13px;padding:10px 8px}
+.lista .voto{width:80px;height:46px;font-size:20px;background:var(--fondo)}
+@media(max-width:760px){
+  body{display:block;padding-bottom:80px}
+  nav{position:fixed;inset:auto 0 0;height:auto;flex-direction:row;justify-content:space-around;background:var(--piano);border-top:1px solid var(--riga);padding:6px 4px;z-index:5}
+  .marchio{display:block}
+  nav .logo{display:none} nav .fine{margin:0}
+  main{padding:20px 16px}
+  header{gap:14px} h1{font-size:28px}
+  .filtri{order:3;margin:0;width:100%;justify-content:space-between}
+  .filtri button{padding:9px 10px}
+  header .primario{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Menu principale">
+  <div class="logo">EduGrades</div>
+  <button aria-current="page"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M10 10v9.5"/></svg>Voti</button>
+  <button data-altro><svg class="i" viewBox="0 0 24 24"><path d="M4 17l5-6 4 3.5L20 6"/><path d="M15 6h5v5"/></svg>Andamento</button>
+  <button data-altro><svg class="i" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>Finali</button>
+  <button data-altro><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.4-3.5 2.800-5 6-5s5.600 1.500 6 5M16 5.500a3.300 3.300 0 010 6M18 15c1.800.7 2.800 2.200 3 4.500"/></svg>Classi</button>
+  <button class="fine" id="tema"><svg class="i" viewBox="0 0 24 24"><path d="M19.500 14A8 8 0 1110 4.500 6.500 6.500 0 0019.500 14z"/></svg>Tema</button>
+</nav>
+<main>
+  <div class="marchio">EduGrades</div>
+  <header>
+    <div>
+      <label class="classe"><select aria-label="Classe"><option>3INFO 2026/27</option></select></label>
+      <h1>TPSI</h1>
+    </div>
+    <div class="filtri" id="filtri" role="group" aria-label="Filtra studenti"></div>
+    <button class="primario" id="nuova">Nuova prova</button>
+  </header>
+  <div id="vista"></div>
+</main>
+<div id="fumetto"></div><div id="avviso" role="status"></div>
+<dialog id="finestra" aria-labelledby="tit"><form method="dialog">
+  <h2 id="tit">Nuova prova</h2>
+  <label>Titolo<input name="titolo" required></label>
+  <label>Data<input name="data" type="date" required></label>
+  <label>Tipo<select name="tipo"><option>Scritto</option><option>Orale</option><option>Pratico</option></select></label>
+  <label>Quadrimestre<select name="q"><option value="1">Primo</option><option value="2" selected>Secondo</option></select></label>
+  <div class="azioni"><button value="no" formnovalidate>Annulla</button><button class="primario" value="ok">Aggiungi</button></div>
+</form></dialog>
+
+<script>
+// Bozzetto di stile: studenti inventati, nulla viene salvato.
+const prove=[
+ {t:'Verifica 1',d:'2026-10-12',k:'Scritto',q:1},{t:'Interrogazione',d:'2026-11-09',k:'Orale',q:1},{t:'Laboratorio',d:'2026-12-14',k:'Pratico',q:1},
+ {t:'Verifica 2',d:'2027-02-18',k:'Scritto',q:2},{t:'Verifica 3',d:'2027-03-15',k:'Scritto',q:2}];
+const S=(n,v,bes)=>({n,v,bes,sch:v.map((x,i)=>i!==0)});
+const studenti=[
+ S('Bianchi Sara',[7.5,8,8.5,8,8.5]),S('Bruno Davide',[6,6.5,6,6.5,6]),S('Conti Elena',[8,8.5,9,8.5,9]),
+ S('Costa Matteo',[8,7,6.5,5.5,5]),S('Ferri Alice',[7,7,7.5,7,7.5]),S('Gallo Andrea',[4,5.5,null,4.5,5],true),
+ S('Greco Irene',[9,4,8.5,5,8]),S('Marino Paolo',[6.5,6,7,7,null]),S('Neri Giulia',[6.5,7,6,6.5,7]),
+ S('Rossi Marco',[5,6,7,7.5,8],true),S('Serra Chiara',[7,7.5,7,8,7.5]),S('Verdi Luca',[4.5,5,null,5.5,5])];
+const $=s=>document.querySelector(s), chiusi={1:false,2:false}, stretto=matchMedia('(max-width:760px)');
+let filtro='tutti', scelta=4;
+const it=(x,d=2)=>x.toFixed(d).replace('.',',').replace('-','−');
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const media=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const ordine=()=>prove.map((p,i)=>i).sort((a,b)=>prove[a].d.localeCompare(prove[b].d));
+const voti=(s,q)=>ordine().filter(i=>(!q||prove[i].q===q)&&s.v[i]!=null).map(i=>s.v[i]);
+function conti(s){
+  const a=voti(s),m=media(a),n=a.length; if(n<3) return {a,m};
+  const c=(n-1)/2; let xy=0,xx=0; a.forEach((v,i)=>{xy+=(i-c)*(v-m);xx+=(i-c)**2});
+  return {a,m,va:media(a.map(v=>(v-m)**2)),de:xy/xx,q:m-xy/xx*c};
+}
+function segnale(c){
+  if(c.m!=null&&c.m<6) return ['Insufficiente','basso'];
+  if(c.de<-.5) return ['In calo','calo'];
+  if(c.va>1&&!(c.de>.5)) return ['Incostante','calo'];
+  return c.de>.5?['In crescita','']:null;
+}
+const seguire=s=>{const g=segnale(conti(s));return !!g&&g[1]!==''};
+const recupera=s=>s.v.some(x=>x==null);
+const visibili=()=>studenti.map((s,i)=>i).filter(i=>filtro==='tutti'||(filtro==='seguire'?seguire:recupera)(studenti[i]));
+
+function linea(c){
+  if(!c.a.length) return '';
+  const X=i=>c.a.length<2?50:4+i*92/(c.a.length-1),Y=v=>34-(v-2)*4,g=segnale(c);
+  const col=g&&g[1]?`var(--${g[1]==='basso'?'rosso':'ambra'})`:'var(--testo)';
+  return `<svg viewBox="0 0 100 36" aria-hidden="true"><path d="M0 ${Y(6)}H100" stroke="var(--tenue)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>
+  <polyline points="${c.a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${X(c.a.length-1)}" cy="${Y(c.a.at(-1))}" r="3.500" fill="${col}"/></svg>`;
+}
+const cellaMedia=m=>m==null?'<span style="color:var(--tenue)">–</span>':`<span class="${m<6?'basso':''}">${it(m)}</span>`;
+const cellaAnd=c=>{const g=segnale(c);return linea(c)+(g?`<span class="segnale ${g[1]}">${g[0]}</span>`:'')};
+const campo=(r,p)=>{const v=studenti[r].v[p];return `<input class="voto ${v<6&&v!=null?'basso':''}" data-r="${r}" data-p="${p}" inputmode="decimal" autocomplete="off" placeholder="recupero" value="${v==null?'':it(v,v%1?1:0)}" aria-label="${esc(studenti[r].n+', '+prove[p].t)}">`};
+const schemi=(r,p)=>{const s=studenti[r];return s.bes&&s.v[p]!=null?`<button class="schemi ${s.sch[p]?'':'no'}" data-r="${r}" data-p="${p}" tabindex="-1">${s.sch[p]?'schemi':'no schemi'}</button>`:''};
+const nome=s=>esc(s.n)+(s.bes?'<span class="bes">BES</span>':'');
+const gm=d=>d.slice(8)+'/'+d.slice(5,7);
+
+function filtri(){
+  $('#filtri').innerHTML=[['tutti','Tutti',studenti.length],['seguire','Da seguire',studenti.filter(seguire).length],['recuperare','Da recuperare',studenti.filter(recupera).length]]
+   .map(([k,t,n])=>`<button data-f="${k}" aria-pressed="${filtro===k}">${t}<b>${n}</b></button>`).join('');
+}
+function disegna(){
+  filtri(); const righe=visibili(), o=ordine();
+  if(!righe.length){$('#vista').innerHTML='<div class="foglio vuoto">Nessuno studente in questo elenco.</div>';return}
+  if(stretto.matches){
+    const op=q=>o.filter(i=>prove[i].q===q).map(i=>`<option value="${i}" ${i===scelta?'selected':''}>${esc(prove[i].t)}, ${gm(prove[i].d)}, ${prove[i].k}</option>`).join('');
+    $('#vista').innerHTML=`<label class="prova"><select id="scelta" aria-label="Prova"><optgroup label="Primo quadrimestre">${op(1)}</optgroup><optgroup label="Secondo quadrimestre">${op(2)}</optgroup></select></label>
+     <ul class="lista">${righe.map(r=>`<li><span class="chi">${nome(studenti[r])}</span><span data-sch="${r}-${scelta}">${schemi(r,scelta)}</span>${campo(r,scelta)}</li>`).join('')}</ul>`;
+    return;
+  }
+  const col=q=>chiusi[q]?[]:o.filter(i=>prove[i].q===q);
+  const testa=q=>`<th class="q${q}" colspan="${col(q).length+1}"><button data-q="${q}" aria-expanded="${!chiusi[q]}"><span>${chiusi[q]?'›':'⌄'}</span> ${q===1?'Primo':'Secondo'} quadrimestre</button></th>`;
+  const tit=q=>col(q).map((i,k)=>`<th class="${k?'':'q'+q}"><strong>${esc(prove[i].t)}</strong>${gm(prove[i].d)}, ${prove[i].k.toLowerCase()}</th>`).join('')+`<th class="${col(q).length?'':'q'+q}"><strong>Media</strong>&nbsp;</th>`;
+  const cel=(r,q)=>col(q).map((p,k)=>`<td class="${k?'':'q'+q}">${campo(r,p)}<span data-sch="${r}-${p}">${schemi(r,p)}</span></td>`).join('')+`<td class="media ${col(q).length?'':'q'+q}" data-m="${r}-${q}">${cellaMedia(media(voti(studenti[r],q)))}</td>`;
+  $('#vista').innerHTML=`<div class="foglio"><table><thead><tr class="gruppi"><th class="nome"></th>${testa(1)}${testa(2)}<th class="q2"></th></tr>
+   <tr><th class="nome"><strong>Studente</strong>&nbsp;</th>${tit(1)}${tit(2)}<th class="q2" style="text-align:left;padding-left:18px"><strong>Andamento</strong>da inizio anno</th></tr></thead>
+   <tbody>${righe.map(r=>`<tr><td class="nome">${nome(studenti[r])}</td>${cel(r,1)}${cel(r,2)}<td class="q2"><div class="andamento" data-a="${r}">${cellaAnd(conti(studenti[r]))}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+let timer; function avvisa(t){const a=$('#avviso');a.textContent=t;a.classList.add('su');clearTimeout(timer);timer=setTimeout(()=>a.classList.remove('su'),2600)}
+function aggiorna(r,p){
+  const s=studenti[r];
+  document.querySelectorAll(`[data-m^="${r}-"]`).forEach(e=>e.innerHTML=cellaMedia(media(voti(s,+e.dataset.m.split('-')[1]))));
+  const a=$(`[data-a="${r}"]`); if(a)a.innerHTML=cellaAnd(conti(s));
+  const h=$(`[data-sch="${r}-${p}"]`); if(h)h.innerHTML=schemi(r,p); filtri();
+}
+document.addEventListener('change',e=>{
+  const c=e.target;
+  if(c.id==='scelta'){scelta=+c.value;disegna();return}
+  if(!c.matches('.voto'))return;
+  const t=c.value.trim().replace(',','.'),v=t===''?null:Number(t),{r,p}=c.dataset;
+  if(v!==null&&!(v>=1&&v<=10&&v*2%1===0)){c.classList.add('errore');avvisa('Il voto deve essere intero o mezzo, da 1 a 10.');return}
+  c.classList.remove('errore');studenti[r].v[p]=v;c.value=v==null?'':it(v,v%1?1:0);c.classList.toggle('basso',v!=null&&v<6);aggiorna(+r,+p);
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('.voto'))e.target.select()});
+document.addEventListener('keydown',e=>{
+  if(!e.target.matches('.voto'))return;
+  const su=e.key==='ArrowUp',giu=e.key==='ArrowDown'||e.key==='Enter'; if(!su&&!giu)return;
+  e.preventDefault(); const c=[...document.querySelectorAll(`.voto[data-p="${e.target.dataset.p}"]`)],n=c[c.indexOf(e.target)+(su?-1:1)];
+  n?n.focus():e.target.blur();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.f){filtro=b.dataset.f;disegna()}
+  else if(b.dataset.q){chiusi[b.dataset.q]=!chiusi[b.dataset.q];disegna()}
+  else if(b.matches('.schemi')){const {r,p}=b.dataset;studenti[r].sch[p]=!studenti[r].sch[p];aggiorna(+r,+p)}
+  else if('altro' in b.dataset)avvisa('Nel bozzetto c’è solo la pagina dei voti.');
+});
+$('#tema').onclick=()=>{const h=document.documentElement;h.dataset.tema=h.dataset.tema==='scuro'?'chiaro':'scuro'};
+$('#nuova').onclick=()=>{$('#finestra form').reset();$('#finestra').returnValue='';$('#finestra').showModal()};
+$('#finestra').onclose=e=>{ if(e.target.returnValue!=='ok')return;
+  const f=new FormData($('#finestra form'));prove.push({t:f.get('titolo'),d:f.get('data'),k:f.get('tipo'),q:+f.get('q')});
+  studenti.forEach(s=>{s.v.push(null);s.sch.push(true)});scelta=prove.length-1;chiusi[f.get('q')]=false;filtro='tutti';disegna();$(`.voto[data-p="${scelta}"]`).focus()};
+document.addEventListener('mousemove',e=>{
+  const a=e.target.closest?.('.andamento'),f=$('#fumetto'); if(!a){f.style.opacity=0;return}
+  const c=conti(studenti[a.dataset.a]); if(c.m==null)return;
+  f.innerHTML=`Media<b>${it(c.m)}</b>`+(c.va==null?'':`Varianza<b>${it(c.va)}</b>Derivata<b>${c.de>0?'+':''}${it(c.de)}</b>`);
+  f.style.opacity=1;f.style.left=Math.min(e.clientX+14,innerWidth-f.offsetWidth-12)+'px';f.style.top=Math.min(e.clientY+16,innerHeight-f.offsetHeight-12)+'px';
+});
+stretto.onchange=disegna; disegna();
+</script>
+</body>
+</html>
