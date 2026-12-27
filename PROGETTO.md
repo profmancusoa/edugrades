@@ -85,18 +85,9 @@ Regole:
 - La data del voto è diversa da quella della prova solo se è un recupero.
 - Rimuovere uno studente compila la data di uscita; ripristinarlo la svuota.
 
-## 4. Importazione iniziale
+## 4. Dati iniziali
 
-Una volta sola, dai 7 fogli attuali, che vengono solo letti e mai modificati.
-I fogli servono solo a recuperare i dati: non sono un modello per l'app.
-
-- Nomi, prove con data e voti.
-- Nome in grassetto = BES. Voto rosa = senza schemi.
-- Casella vuota = da recuperare.
-- Lo stesso studente in più fogli diventa una persona sola.
-- Non si importano medie e voti finali: le medie le ricalcola l'app.
-- I fogli possono essere diversi tra loro: la struttura di ognuno va controllata prima.
-- Prima di salvare, un'anteprima da confermare.
+Classi, studenti e voti si inseriscono a mano nell'app: non c'è importazione dai fogli Excel.
 
 ## 5. Scelte tecniche
 

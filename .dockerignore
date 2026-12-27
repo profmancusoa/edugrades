@@ -10,3 +10,4 @@ node_modules
 *.xlsx
 .segreti
 .githooks
+docs

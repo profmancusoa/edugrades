@@ -1,6 +1,61 @@
 # EduGrades
 
-App per gestire i voti dei miei studenti. Il progetto è descritto in [PROGETTO.md](PROGETTO.md).
+App web per gestire i voti dei miei studenti al posto dei fogli Excel. La usa un solo docente, da
+computer e da telefono, e i dati restano su un Raspberry Pi raggiungibile solo con Tailscale.
+
+![Griglia dei voti di una classe, divisa per quadrimestre](docs/schermate/voti.png)
+
+*Tutti gli studenti e i voti nelle schermate sono inventati.*
+
+## Cosa fa
+
+### Voti
+
+Una griglia per classe e materia. I voti si scrivono in colonna con Invio e si salvano da soli.
+Chi era assente risulta da recuperare; per gli studenti BES si segna se hanno usato gli schemi.
+
+### Andamento
+
+Per ogni studente media, **varianza** (quanto i voti sono incostanti) e **derivata** (se salgono o
+scendono). Chi è insufficiente, in calo o incostante finisce in "Da seguire"; le soglie si regolano
+nelle Impostazioni.
+
+**Classe:** chi è in difficoltà, e in quale materia.
+
+![Andamento della classe in tutte le materie](docs/schermate/classe.png)
+
+**Materia:** com'è andata ogni prova.
+
+![Media della classe e distribuzione dei voti di una prova](docs/schermate/materia.png)
+
+**Studente:** la scheda per i colloqui con i genitori, senza dati dei compagni. Contiene anche le note.
+
+![Scheda di uno studente con grafici e voti](docs/schermate/studente.png)
+
+### Voti finali
+
+Primo quadrimestre, pagellino e fine anno. L'app mostra due medie annuali, quella di tutti i voti e
+quella tra voto del primo quadrimestre e voti del secondo; il voto finale lo decide il docente.
+
+![Voti di fine anno con le due medie a confronto](docs/schermate/finali.png)
+
+### Classi
+
+Studenti, BES e materie. Una classe nuova si può creare copiando gli studenti da quella dell'anno prima.
+
+![Elenco degli studenti di una classe](docs/schermate/classi.png)
+
+### Dal telefono
+
+<p>
+  <img src="docs/schermate/telefono-voti.png" width="280" alt="Inserimento dei voti dal telefono">
+  <img src="docs/schermate/telefono-studente.png" width="280" alt="Scheda dello studente dal telefono">
+</p>
+
+## Com'è fatta
+
+SvelteKit 3, SQLite con Drizzle, Tailwind CSS, Vitest e Docker.
+Le scelte e i calcoli sono spiegati in [PROGETTO.md](PROGETTO.md).
 
 ## Avvio in sviluppo
 
