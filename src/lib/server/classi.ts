@@ -9,14 +9,14 @@ export class ErroreUtente extends Error {}
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Dbx = Db | Tx;
 
-const pulisci = (s: string) => s.trim().replace(/\s+/g, ' ');
+export const pulisci = (s: string) => s.trim().replace(/\s+/g, ' ');
 const confronta = (s: string) => pulisci(s).toLocaleLowerCase('it');
-const ordineAlfabetico = (
+export const ordineAlfabetico = (
 	a: { cognome: string; nome: string },
 	b: { cognome: string; nome: string }
 ) => a.cognome.localeCompare(b.cognome, 'it') || a.nome.localeCompare(b.nome, 'it');
 
-function dataValida(data: string) {
+export function dataValida(data: string) {
 	const d = new Date(`${data}T00:00:00Z`);
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || isNaN(+d) || d.toISOString().slice(0, 10) !== data)
 		throw new ErroreUtente('La data non è valida.');

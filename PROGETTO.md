@@ -80,7 +80,7 @@ Regole:
 - Ogni voto è legato a studente, classe, materia e prova, ed è salvato una volta sola.
 - I voti sono interi o mezzi, da 1 a 10. Lo stesso vale per i voti finali di Q1 e pagellino; quello di fine anno è intero.
 - Le medie non si salvano: si ricalcolano sempre dai voti.
-- "Da recuperare" non si salva, si ricava: lo studente era in classe il giorno della prova e non ha un voto.
+- "Da recuperare" non si salva, si ricava: lo studente era in classe il giorno della prova e non ha un voto. Una prova ancora senza nessun voto non conta.
 - La data del voto è diversa da quella della prova solo se è un recupero.
 - Rimuovere uno studente compila la data di uscita; ripristinarlo la svuota.
 

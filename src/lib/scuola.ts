@@ -14,3 +14,15 @@ export const inizioAnno = (anno: number) => `${anno}-09-01`;
 
 /** "2026-10-12" → "12/10/2026" */
 export const mostraData = (data: string) => data.split('-').reverse().join('/');
+
+export const TIPI = ['scritto', 'orale', 'pratico'] as const;
+export type Tipo = (typeof TIPI)[number];
+
+/** Il secondo quadrimestre va da febbraio ad agosto. */
+export const quadrimestreDi = (data: string) => {
+	const mese = Number(data.slice(5, 7));
+	return mese >= 2 && mese <= 8 ? 2 : 1;
+};
+
+/** "2026-10-12" → "12/10" */
+export const giornoMese = (data: string) => `${data.slice(8)}/${data.slice(5, 7)}`;
