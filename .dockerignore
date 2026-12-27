@@ -1,0 +1,12 @@
+.git
+.env*
+.svelte-kit
+build
+dati
+gui
+node_modules
+*.db*
+*.md
+*.xlsx
+.segreti
+.githooks

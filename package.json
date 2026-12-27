@@ -1,6 +1,6 @@
 {
 	"name": "edugrades",
-	"version": "0.0.1",
+	"version": "1.0.0",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -11,7 +11,8 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
+		"prepare": "git config core.hooksPath .githooks; svelte-kit sync || echo ''",
+		"segreti": "sh .githooks/pre-commit tutto",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
@@ -20,7 +21,8 @@
 		"test": "npm run test:unit -- --run",
 		"db:generate": "node --env-file=.env node_modules/drizzle-kit/bin.cjs generate",
 		"demo": "node --env-file=.env scripts/demo.ts",
-		"togli-password": "node --env-file=.env scripts/togli-password.ts",
+		"immagine": "sh scripts/immagine.sh",
+		"togli-password": "node --env-file=.env scripts/togli-password.js",
 		"db:studio": "node --env-file=.env node_modules/drizzle-kit/bin.cjs studio"
 	},
 	"devDependencies": {

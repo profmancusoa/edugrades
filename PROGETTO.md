@@ -105,7 +105,7 @@ I fogli servono solo a recuperare i dati: non sono un modello per l'app.
 - **Drizzle** (con better-sqlite3) per schema, query e migrazioni del database.
 - **Tailwind CSS** per l'aspetto, **Vitest** per i test dei calcoli. Grafici disegnati direttamente in Svelte.
 - **Ospitata sul Raspberry Pi**, raggiungibile da computer e telefono solo tramite **Tailscale**, mai esposta su internet.
-- **Docker in produzione**, con tutti i dati in una sola cartella esterna al contenitore. In sviluppo l'app gira direttamente sul PC, con dati inventati.
+- **Docker in produzione**, con tutti i dati in una sola cartella esterna al contenitore. Porta 8088. L'immagine ha una versione, si costruisce sul PC e si porta a mano sul Raspberry con `docker save` e `docker load`. In sviluppo l'app gira direttamente sul PC, con dati inventati.
 - **Accesso con una sola password**, scelta al primo avvio, senza utenti né registrazione. Il dispositivo resta collegato finché non passano 7 giorni senza usarlo; "Esci" chiude subito la sessione. Cambiare password scollega gli altri dispositivi. Dopo 5 errori si aspetta un minuto.
 - **Responsive**: su computer l'inserimento è la griglia completa; su telefono scelgo la prova e scrivo i voti in un elenco di studenti.
 - Dati reali, database e fogli Excel restano fuori dal repository.

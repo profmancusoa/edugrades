@@ -36,3 +36,8 @@ vite.config.ts.timestamp-*
 *.tsbuildinfo
 .cache
 /coverage
+
+# Dati privati riconosciuti dal controllo prima del commit
+.segreti
+*.tar
+*.tar.gz

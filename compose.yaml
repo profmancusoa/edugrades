@@ -1,0 +1,17 @@
+services:
+  edugrades:
+    # VERSIONE e ORIGIN stanno nel file .env accanto a questo.
+    image: edugrades:${VERSIONE:?manca VERSIONE nel file .env}
+    pull_policy: never
+    container_name: edugrades
+    restart: unless-stopped
+    init: true
+    environment:
+      # L'indirizzo che scrivi nel browser. Se non coincide, l'app rifiuta la password.
+      ORIGIN: ${ORIGIN:?scrivi ORIGIN nel file .env, vedi README}
+    ports:
+      # Solo dal Raspberry stesso: da fuori ci si arriva attraverso Tailscale.
+      - '127.0.0.1:8088:8088'
+    volumes:
+      # A sinistra la cartella dei dati sul Raspberry: mettila dove preferisci.
+      - ./dati:/dati

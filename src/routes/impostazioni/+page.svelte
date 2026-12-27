@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { version } from '$app/env';
 	import { enhance } from '$app/forms';
 	import { onMount } from 'svelte';
 	import { etichetta, indicatori, mostraDerivata, mostraNumero, mostraVoto } from '#lib/calcoli.ts';
@@ -200,4 +201,5 @@
 			Esci da questo dispositivo
 		</button>
 	</form>
+	<p class="text-center text-[13px] text-tenue">EduGrades {version}</p>
 </div>
