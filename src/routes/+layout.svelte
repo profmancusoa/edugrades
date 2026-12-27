@@ -13,8 +13,8 @@
 			icona:
 				'M3.5 7a2.5 2.5 0 012.5-2.5h12A2.5 2.5 0 0120.5 7v10a2.5 2.5 0 01-2.5 2.5H6A2.5 2.5 0 013.5 17zM3.5 10h17M10 10v9.5'
 		},
-		{ nome: 'Andamento', icona: 'M4 17l5-6 4 3.5L20 6M15 6h5v5' },
-		{ nome: 'Finali', icona: 'M6 3.5h12v17H6zM9.5 12l2 2 3.5-4' },
+		{ nome: 'Andamento', href: '/andamento', icona: 'M4 17l5-6 4 3.5L20 6M15 6h5v5' },
+		{ nome: 'Finali', href: '/finali', icona: 'M6 3.5h12v17H6zM9.5 12l2 2 3.5-4' },
 		{
 			nome: 'Classi',
 			href: '/classi',

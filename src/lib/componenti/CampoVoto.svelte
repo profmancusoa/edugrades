@@ -7,6 +7,7 @@
 		segnaposto = '',
 		errore = false,
 		grande = false,
+		interi = false,
 		prova,
 		salva,
 		sbagliato
@@ -16,18 +17,23 @@
 		segnaposto?: string;
 		errore?: boolean;
 		grande?: boolean;
+		/** Accetta solo voti interi. */
+		interi?: boolean;
 		prova: number;
 		salva: (valore: number | null) => void;
 		sbagliato: () => void;
 	} = $props();
 
-	let testo = $derived(mostraVoto(valore));
+	// Passaggio necessario: il testo si riscrive solo se cambia davvero questo voto. Senza,
+	// il salvataggio di un'altra casella cancellerebbe quello che si sta scrivendo qui.
+	const salvato = $derived(valore);
+	let testo = $derived(mostraVoto(salvato));
 	let illeggibile = $state(false);
 
 	function conferma() {
 		const letto = leggiVoto(testo);
-		illeggibile = letto === undefined;
-		if (letto === undefined) return sbagliato();
+		illeggibile = letto === undefined || (interi && letto !== null && letto % 1 !== 0);
+		if (letto === undefined || illeggibile) return sbagliato();
 		testo = mostraVoto(letto);
 		if (letto !== valore || errore) salva(letto);
 	}

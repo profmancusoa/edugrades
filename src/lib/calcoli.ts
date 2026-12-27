@@ -57,3 +57,16 @@ export const mostraVoto = (v: number | null | undefined) =>
 	v == null ? '' : mostra(v, Number.isInteger(v) ? 0 : 1);
 export const mostraNumero = (x: number | null) => (x === null ? '–' : mostra(x, 2));
 export const mostraDerivata = (x: number) => (x > 0 ? '+' : '') + mostra(x, 2);
+
+/**
+ * Le due medie annuali, da leggere insieme prima di decidere:
+ * - tutti: ogni voto dell'anno pesa uguale;
+ * - conQ1: il voto deciso a fine Q1 vale come un voto in più accanto a quelli del Q2.
+ */
+export function medieAnno(voti: { valore: number; quadrimestre: number }[], votoQ1: number | null) {
+	const q2 = voti.filter((v) => v.quadrimestre === 2).map((v) => v.valore);
+	return {
+		tutti: media(voti.map((v) => v.valore)),
+		conQ1: votoQ1 === null ? null : media([votoQ1, ...q2])
+	};
+}

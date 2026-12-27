@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
 import { votoValido } from '#lib/calcoli.ts';
-import { inizioAnno, mostraAnno, TIPI, type Tipo } from '#lib/scuola.ts';
-import { dataValida, ErroreUtente, ordineAlfabetico, pulisci } from './classi.ts';
+import { TIPI, type Tipo } from '#lib/scuola.ts';
+import { dataNellAnno, ErroreUtente, ordineAlfabetico, pulisci } from './classi.ts';
 import type { Db } from './db/apri.ts';
 import { classi, corsi, iscrizioni, prove, studenti, voti } from './db/schema.ts';
 
@@ -80,12 +80,6 @@ function provaValida(db: Dbx, corsoId: number, dati: DatiProva) {
 		throw new ErroreUtente('Scegli il quadrimestre.');
 	if (!TIPI.some((t) => t === dati.tipo)) throw new ErroreUtente('Scegli il tipo di prova.');
 	return { ...dati, titolo, tipo: dati.tipo as Tipo };
-}
-
-function dataNellAnno(anno: number, data: string) {
-	dataValida(data);
-	if (data < inizioAnno(anno) || data >= inizioAnno(anno + 1))
-		throw new ErroreUtente(`La data non è nell'anno scolastico ${mostraAnno(anno)}.`);
 }
 
 function trovaProva(db: Dbx, corsoId: number, id: number) {

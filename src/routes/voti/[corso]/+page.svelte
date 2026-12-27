@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { goto } from '$app/navigation';
 	import { tick } from 'svelte';
 	import {
 		etichetta,
@@ -13,17 +12,10 @@
 	import CampoVoto from '#lib/componenti/CampoVoto.svelte';
 	import Errore from '#lib/componenti/Errore.svelte';
 	import Finestra from '#lib/componenti/Finestra.svelte';
+	import SceltaCorso from '#lib/componenti/SceltaCorso.svelte';
 	import Linea from '#lib/componenti/Linea.svelte';
 	import { invia } from '#lib/invia.ts';
-	import {
-		giornoMese,
-		mostraAnno,
-		mostraData,
-		oggi,
-		quadrimestreDi,
-		TIPI,
-		type Tipo
-	} from '#lib/scuola.ts';
+	import { giornoMese, mostraData, oggi, quadrimestreDi, TIPI, type Tipo } from '#lib/scuola.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -45,8 +37,6 @@
 	let filtro = $state<'tutti' | 'seguire' | 'recuperare'>('tutti');
 	let chiusi = $state<Record<number, boolean>>({});
 
-	const classi = $derived([...new Map(data.corsi.map((c) => [c.classeId, c])).values()]);
-	const materie = $derived(data.corsi.filter((c) => c.classeId === data.corso.classeId));
 	const proveDi = (q: number) => data.prove.filter((p) => p.quadrimestre === q);
 	const iniziate = $derived(
 		new Set(
@@ -85,7 +75,7 @@
 	const scelta = $derived(data.prove.find((p) => p.id === sceltaId));
 
 	$effect(() => {
-		document.cookie = `corso=${data.corso.id}; path=/; max-age=31536000; samesite=lax`;
+		void data.corso.id; // cambiando materia si riparte puliti
 		nonSalvati = {};
 		messaggio = '';
 	});
@@ -135,12 +125,6 @@
 		return invio;
 	}
 	const sbagliato = () => avvisa('Il voto deve essere intero o mezzo, da 1 a 10.');
-
-	function cambiaClasse(classeId: number) {
-		const possibili = data.corsi.filter((c) => c.classeId === classeId);
-		const corso = possibili.find((c) => c.materia === data.corso.materia) ?? possibili[0];
-		goto(`/voti/${corso.id}`);
-	}
 
 	// ---------- Finestra della prova ----------
 	const NOMI: Record<Tipo, string> = {
@@ -196,7 +180,9 @@
 <svelte:window onscroll={() => (fumetto = null)} />
 
 {#snippet studente(s: Studente)}
-	{nome(s)}{#if s.besDal}<span class="ml-1.5 text-[11px] font-medium tracking-wide text-tenue">
+	<a href="/andamento/studente/{s.id}" class="hover:text-blu hover:underline">
+		{nome(s)}
+	</a>{#if s.besDal}<span class="ml-1.5 text-[11px] font-medium tracking-wide text-tenue">
 			BES
 		</span>{/if}
 {/snippet}
@@ -244,34 +230,7 @@
 {/snippet}
 
 <header class="mb-5 flex flex-wrap items-end gap-x-7 gap-y-4">
-	<div>
-		<select
-			aria-label="Classe"
-			value={data.corso.classeId}
-			onchange={(e) => cambiaClasse(Number(e.currentTarget.value))}
-			class="mb-1 -ml-1 bg-transparent py-1 text-tenue"
-		>
-			{#each classi as c (c.classeId)}
-				<option value={c.classeId} class="bg-piano">{c.classe} {mostraAnno(c.anno)}</option>
-			{/each}
-		</select>
-		<div
-			class="flex flex-wrap items-baseline gap-x-5 font-titolo text-[22px] font-[650] tracking-tight md:text-[26px]"
-		>
-			{#each materie as m (m.id)}
-				{#if m.id === data.corso.id}
-					<h1 class="border-b-[3px] border-blu pb-0.5">{m.materia}</h1>
-				{:else}
-					<a
-						href="/voti/{m.id}"
-						class="border-b-[3px] border-transparent pb-0.5 text-tenue hover:text-testo"
-					>
-						{m.materia}
-					</a>
-				{/if}
-			{/each}
-		</div>
-	</div>
+	<SceltaCorso corsi={data.corsi} corso={data.corso} base="/voti" />
 	{#if data.studenti.length}
 		{#if data.prove.length}
 			<div

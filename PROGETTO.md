@@ -31,9 +31,10 @@ Classi: 3ª, 4ª e 5ª Informatica. Materie: Sistemi e Reti e TPSI in tutte, GPO
 ### Voti finali
 - Per primo quadrimestre, pagellino di aprile e fine anno.
 - L'app mostra le medie calcolate, il voto finale lo scrivo sempre io.
+- Le due medie annuali compaiono anche nella scheda dello studente. Quella con il voto di Q1 si calcola solo dopo averlo deciso.
 
 ### Note sullo studente
-Data, tipo (comunicazione o disciplinare), materia, breve testo. Si aggiungono dalla scheda dello studente.
+Data, tipo (comunicazione o disciplinare), materia, testo facoltativo. Si aggiungono dalla scheda dello studente.
 
 ## 2. I calcoli
 

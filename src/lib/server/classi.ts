@@ -23,6 +23,12 @@ export function dataValida(data: string) {
 	return data;
 }
 
+export function dataNellAnno(anno: number, data: string) {
+	dataValida(data);
+	if (data < inizioAnno(anno) || data >= inizioAnno(anno + 1))
+		throw new ErroreUtente(`La data non è nell'anno scolastico ${mostraAnno(anno)}.`);
+}
+
 function trovaClasse(db: Dbx, id: number) {
 	const classe = db.select().from(classi).where(eq(classi.id, id)).get();
 	if (!classe) throw new ErroreUtente('Questa classe non esiste più.');
