@@ -20,6 +20,7 @@
 		"test": "npm run test:unit -- --run",
 		"db:generate": "node --env-file=.env node_modules/drizzle-kit/bin.cjs generate",
 		"demo": "node --env-file=.env scripts/demo.ts",
+		"togli-password": "node --env-file=.env scripts/togli-password.ts",
 		"db:studio": "node --env-file=.env node_modules/drizzle-kit/bin.cjs studio"
 	},
 	"devDependencies": {

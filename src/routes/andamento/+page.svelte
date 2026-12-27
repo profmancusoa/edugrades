@@ -15,7 +15,7 @@
 		data.studenti.map((s) => {
 			const conti = s.materie.map((m) => {
 				const i = indicatori(m.voti);
-				return { ...m, i, segnale: etichetta(i) };
+				return { ...m, i, segnale: etichetta(i, data.soglie) };
 			});
 			return {
 				...s,

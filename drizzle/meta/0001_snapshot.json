@@ -1,0 +1,647 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "3d968540-f1c5-463d-913d-89dbd285d786",
+  "prevId": "9e0f3956-de1b-46f5-ac34-e49ec5ccba44",
+  "tables": {
+    "accesso": {
+      "name": "accesso",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sale": {
+          "name": "sale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "impronta": {
+          "name": "impronta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "accesso_una_riga": {
+          "name": "accesso_una_riga",
+          "value": "\"accesso\".\"id\" = 1"
+        }
+      }
+    },
+    "classi": {
+      "name": "classi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "anno": {
+          "name": "anno",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data_pagellino": {
+          "name": "data_pagellino",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "classi_nome_anno_unique": {
+          "name": "classi_nome_anno_unique",
+          "columns": [
+            "nome",
+            "anno"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "corsi": {
+      "name": "corsi",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "classe_id": {
+          "name": "classe_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "materia": {
+          "name": "materia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "corsi_classe_id_materia_unique": {
+          "name": "corsi_classe_id_materia_unique",
+          "columns": [
+            "classe_id",
+            "materia"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "corsi_classe_id_classi_id_fk": {
+          "name": "corsi_classe_id_classi_id_fk",
+          "tableFrom": "corsi",
+          "tableTo": "classi",
+          "columnsFrom": [
+            "classe_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "impostazioni": {
+      "name": "impostazioni",
+      "columns": {
+        "chiave": {
+          "name": "chiave",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "valore": {
+          "name": "valore",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "iscrizioni": {
+      "name": "iscrizioni",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "studente_id": {
+          "name": "studente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "classe_id": {
+          "name": "classe_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dal": {
+          "name": "dal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "al": {
+          "name": "al",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "bes_dal": {
+          "name": "bes_dal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "iscrizioni_studente_id_classe_id_unique": {
+          "name": "iscrizioni_studente_id_classe_id_unique",
+          "columns": [
+            "studente_id",
+            "classe_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "iscrizioni_studente_id_studenti_id_fk": {
+          "name": "iscrizioni_studente_id_studenti_id_fk",
+          "tableFrom": "iscrizioni",
+          "tableTo": "studenti",
+          "columnsFrom": [
+            "studente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "iscrizioni_classe_id_classi_id_fk": {
+          "name": "iscrizioni_classe_id_classi_id_fk",
+          "tableFrom": "iscrizioni",
+          "tableTo": "classi",
+          "columnsFrom": [
+            "classe_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "note": {
+      "name": "note",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "iscrizione_id": {
+          "name": "iscrizione_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "corso_id": {
+          "name": "corso_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "testo": {
+          "name": "testo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "note_iscrizione_id_iscrizioni_id_fk": {
+          "name": "note_iscrizione_id_iscrizioni_id_fk",
+          "tableFrom": "note",
+          "tableTo": "iscrizioni",
+          "columnsFrom": [
+            "iscrizione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "note_corso_id_corsi_id_fk": {
+          "name": "note_corso_id_corsi_id_fk",
+          "tableFrom": "note",
+          "tableTo": "corsi",
+          "columnsFrom": [
+            "corso_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "prove": {
+      "name": "prove",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "corso_id": {
+          "name": "corso_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quadrimestre": {
+          "name": "quadrimestre",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "prove_corso_id_corsi_id_fk": {
+          "name": "prove_corso_id_corsi_id_fk",
+          "tableFrom": "prove",
+          "tableTo": "corsi",
+          "columnsFrom": [
+            "corso_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "prove_quadrimestre": {
+          "name": "prove_quadrimestre",
+          "value": "\"prove\".\"quadrimestre\" in (1, 2)"
+        }
+      }
+    },
+    "sessioni": {
+      "name": "sessioni",
+      "columns": {
+        "impronta": {
+          "name": "impronta",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "scade": {
+          "name": "scade",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "studenti": {
+      "name": "studenti",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cognome": {
+          "name": "cognome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "voti": {
+      "name": "voti",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "prova_id": {
+          "name": "prova_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "iscrizione_id": {
+          "name": "iscrizione_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "valore": {
+          "name": "valore",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "schemi": {
+          "name": "schemi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "voti_prova_id_iscrizione_id_unique": {
+          "name": "voti_prova_id_iscrizione_id_unique",
+          "columns": [
+            "prova_id",
+            "iscrizione_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "voti_prova_id_prove_id_fk": {
+          "name": "voti_prova_id_prove_id_fk",
+          "tableFrom": "voti",
+          "tableTo": "prove",
+          "columnsFrom": [
+            "prova_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "voti_iscrizione_id_iscrizioni_id_fk": {
+          "name": "voti_iscrizione_id_iscrizioni_id_fk",
+          "tableFrom": "voti",
+          "tableTo": "iscrizioni",
+          "columnsFrom": [
+            "iscrizione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "voti_valore": {
+          "name": "voti_valore",
+          "value": "\"voti\".\"valore\" between 1 and 10 and \"voti\".\"valore\" * 2 = cast(\"voti\".\"valore\" * 2 as integer)"
+        }
+      }
+    },
+    "voti_finali": {
+      "name": "voti_finali",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "corso_id": {
+          "name": "corso_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "iscrizione_id": {
+          "name": "iscrizione_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "periodo": {
+          "name": "periodo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "valore": {
+          "name": "valore",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "voti_finali_corso_id_iscrizione_id_periodo_unique": {
+          "name": "voti_finali_corso_id_iscrizione_id_periodo_unique",
+          "columns": [
+            "corso_id",
+            "iscrizione_id",
+            "periodo"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "voti_finali_corso_id_corsi_id_fk": {
+          "name": "voti_finali_corso_id_corsi_id_fk",
+          "tableFrom": "voti_finali",
+          "tableTo": "corsi",
+          "columnsFrom": [
+            "corso_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "voti_finali_iscrizione_id_iscrizioni_id_fk": {
+          "name": "voti_finali_iscrizione_id_iscrizioni_id_fk",
+          "tableFrom": "voti_finali",
+          "tableTo": "iscrizioni",
+          "columnsFrom": [
+            "iscrizione_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

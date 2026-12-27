@@ -106,7 +106,7 @@ I fogli servono solo a recuperare i dati: non sono un modello per l'app.
 - **Tailwind CSS** per l'aspetto, **Vitest** per i test dei calcoli. Grafici disegnati direttamente in Svelte.
 - **Ospitata sul Raspberry Pi**, raggiungibile da computer e telefono solo tramite **Tailscale**, mai esposta su internet.
 - **Docker in produzione**, con tutti i dati in una sola cartella esterna al contenitore. In sviluppo l'app gira direttamente sul PC, con dati inventati.
-- **Accesso con una sola password**, senza utenti né registrazione. Il dispositivo resta collegato per 7 giorni; un pulsante "Esci" chiude subito la sessione.
+- **Accesso con una sola password**, scelta al primo avvio, senza utenti né registrazione. Il dispositivo resta collegato finché non passano 7 giorni senza usarlo; "Esci" chiude subito la sessione. Cambiare password scollega gli altri dispositivi. Dopo 5 errori si aspetta un minuto.
 - **Responsive**: su computer l'inserimento è la griglia completa; su telefono scelgo la prova e scrivo i voti in un elenco di studenti.
 - Dati reali, database e fogli Excel restano fuori dal repository.
 

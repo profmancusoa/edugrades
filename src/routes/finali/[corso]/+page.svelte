@@ -70,7 +70,7 @@
 						decisi = { ...decisi, [s.id]: { ...decisi[s.id], [quale]: valore } };
 					return;
 				}
-				if (r.status === 400) errore = (await r.json()).errore;
+				if (r.status === 400 || r.status === 401) errore = (await r.json()).errore;
 			} catch {
 				// Rete assente: vale il messaggio generico.
 			}

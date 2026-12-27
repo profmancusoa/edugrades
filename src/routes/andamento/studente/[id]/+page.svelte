@@ -30,7 +30,7 @@
 				...m,
 				conti,
 				anno: medieAnno(m.voti, m.votoQ1),
-				segnale: etichetta(conti),
+				segnale: etichetta(conti, data.soglie),
 				quadrimestri: [1, 2].map((q) => mediaDi((v) => v.quadrimestre === q)),
 				tipi: TIPI.map((t) => ({ nome: t, media: mediaDi((v) => v.tipo === t) })).filter(
 					(t) => t.media !== null
@@ -38,7 +38,8 @@
 			};
 		})
 	);
-	const freccia = (d: number) => (d > SOGLIE.derivata ? '↗' : d < -SOGLIE.derivata ? '↘' : '→');
+	const freccia = (d: number) =>
+		d > data.soglie.derivata ? '↗' : d < -data.soglie.derivata ? '↘' : '→';
 	const rosso = (m: number | null) => m !== null && m < SOGLIE.sufficienza && 'text-rosso';
 	const TONI = { rosso: 'text-rosso', ambra: 'text-ambra', neutro: '' };
 

@@ -122,3 +122,20 @@ export const impostazioni = sqliteTable('impostazioni', {
 	chiave: text('chiave').primaryKey(),
 	valore: real('valore').notNull()
 });
+
+/** La password dell'app: una sola riga, mai in chiaro. */
+export const accesso = sqliteTable(
+	'accesso',
+	{
+		id: integer('id').primaryKey(),
+		sale: text('sale').notNull(),
+		impronta: text('impronta').notNull()
+	},
+	(t) => [check('accesso_una_riga', sql`${t.id} = 1`)]
+);
+
+/** Dispositivi collegati. Si salva solo l'impronta del codice che sta nel cookie. */
+export const sessioni = sqliteTable('sessioni', {
+	impronta: text('impronta').primaryKey(),
+	scade: integer('scade').notNull() // millisecondi
+});

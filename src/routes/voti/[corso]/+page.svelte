@@ -56,7 +56,7 @@
 				s,
 				valori,
 				conti,
-				segnale: etichetta(conti),
+				segnale: etichetta(conti, data.soglie),
 				medie: [1, 2].map((q) => media(presi.filter((x) => x.q === q).map((x) => x.voto.valore)))
 			};
 		})
@@ -113,7 +113,7 @@
 					}
 					return true;
 				}
-				if (r.status === 400) errore = esito.errore;
+				if (r.status === 400 || r.status === 401) errore = esito.errore;
 			} catch {
 				// Rete assente o risposta illeggibile: vale il messaggio generico.
 			}
