@@ -3,7 +3,7 @@
 
 	let { voti, tono = 'neutro' }: { voti: number[]; tono?: Etichetta['tono'] } = $props();
 
-	const y = (v: number) => 34 - (v - 2) * 4;
+	const y = (v: number) => 36 - (v - 2) * 4;
 	const x = (i: number) => (voti.length < 2 ? 50 : 4 + (i * 92) / (voti.length - 1));
 </script>
 
@@ -12,7 +12,7 @@
 		viewBox="0 0 100 40"
 		aria-hidden="true"
 		class={[
-			'h-10 w-[100px] flex-none',
+			'h-10 w-[100px] flex-none overflow-visible',
 			{ rosso: 'text-rosso', ambra: 'text-ambra', neutro: 'text-testo' }[tono]
 		]}
 	>
