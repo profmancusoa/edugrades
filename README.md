@@ -85,8 +85,8 @@ Il sistema deve essere a 64 bit (`uname -m` risponde `aarch64`).
 ### Costruire e trasferire
 
 ```bash
-npm run immagine                                              # crea edugrades:1.0.0
-docker save edugrades:1.0.0 | gzip | ssh UTENTE@RASPBERRY 'gunzip | docker load'
+npm run immagine                                              # crea edugrades:VERSIONE
+docker save edugrades:VERSIONE | gzip | ssh UTENTE@RASPBERRY 'gunzip | docker load'
 ```
 
 La versione è quella in `package.json`. Per la successiva, prima di costruire:
@@ -101,11 +101,12 @@ alle Impostazioni.
 |---|---|
 | Porta | 8088 |
 | Dati | una cartella montata su `/dati`, scrivibile dall'utente con id 1000 |
-| `ORIGIN` | l'indirizzo esatto scritto nel browser, es. `http://NOME:8088`; se non coincide l'app rifiuta la password |
+| `ORIGIN` | l'indirizzo esatto scritto nel browser, es. `https://NOME:8088`; se non coincide l'app rifiuta la password |
 | Accesso | solo attraverso Tailscale, mai esposto su internet |
 
-Con `compose.yaml` così com'è, accanto va un file `.env` con `VERSIONE=1.0.0` e `ORIGIN=…`, e
-Tailscale si collega con `sudo tailscale serve --bg --http=8088 http://127.0.0.1:8088`.
+Con `compose.yaml` così com'è, accanto va un file `.env` con `VERSIONE=1.0.2` e `ORIGIN=…`, e
+Tailscale si collega con `sudo tailscale serve --bg --https=8088 http://127.0.0.1:8088`.
+`NOME` è il nome completo del Raspberry in Tailscale. Con `https` l'app si può anche installare sul telefono.
 
 Il backup deve includere il file `edugrades.db` nella cartella dei dati.
 Password dimenticata: `docker exec edugrades node scripts/togli-password.js`.
