@@ -19,6 +19,7 @@
 		class="w-full max-w-sm rounded-[18px] bg-piano p-7 shadow-sm"
 		{@attach enhance(invia({ errore: (t) => (errore = t) }))}
 	>
+		<img src="/icona-192.png" alt="" width="72" height="72" class="mb-4" />
 		<h1 class="mb-1 font-titolo text-[28px] font-[650] tracking-tight text-blu">EduGrades</h1>
 		<p class="mb-5 text-tenue">
 			{data.nuova

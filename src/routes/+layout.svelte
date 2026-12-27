@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
@@ -31,10 +30,6 @@
 	const voce =
 		'grid w-[72px] justify-items-center gap-1 rounded-xl pt-2 pb-1.5 text-[11.5px] text-tenue';
 </script>
-
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
 
 {#snippet icona(d: string)}
 	<svg
